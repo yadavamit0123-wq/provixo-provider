@@ -132,6 +132,7 @@ flutter:
     - assets/animation/
     - assets/images/flags/
     - assets/images/svg/branding/
+    - assets/images/branding/
 
   fonts:
     - family: Lexend

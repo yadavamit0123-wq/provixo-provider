@@ -4,6 +4,9 @@ abstract class AppAssets {
 
   // Branding assets
 
+  static const String provixoBrandLogo =
+      "assets/images/branding/provixo_brand_logo.png";
+
   static const String loginLogo = "$_brandingAssetsPath/loginlogo.svg";
   static const String providerLoginLogo =
       "$_brandingAssetsPath/provider_loginlogo.svg";

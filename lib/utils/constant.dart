@@ -6,7 +6,7 @@ const String baseUrl = "$domain/partner/api/v1/";
 
 const String microsoftClarityProjectId = '';
 
-const bool showCompanyLogoOnSplash = true;
+const bool showCompanyLogoOnSplash = false;
 
 //if you do not want user to select another country rather than default country,
 //then make below variable true

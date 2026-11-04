@@ -158,12 +158,7 @@ class _SendOTPScreenState extends State<SendOTPScreen> {
                 Column(
                   children: [
                     const SizedBox(height: 40),
-                    const CustomSvgPicture(
-                      svgImage: AppAssets.loginLogo,
-                      width: 100,
-                      height: 108,
-                      boxFit: BoxFit.cover,
-                    ),
+                    const ProvixoBrandLogoImage.auth(),
                     const SizedBox(height: 40),
                     _buildHeading(),
                     const SizedBox(height: 8),

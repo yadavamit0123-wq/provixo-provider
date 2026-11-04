@@ -255,6 +255,7 @@ export '../ui/widgets/htmlEditor.dart';
 export '../cubits/updateFCMCubit.dart';
 export '../ui/widgets/customInkwellContainer.dart';
 export '../ui/widgets/customSvgPicture.dart';
+export '../ui/widgets/provixoBrandLogoImage.dart';
 export '../ui/widgets/customBackArrow.dart';
 export '../ui/widgets/customCircularProgressIndicator.dart';
 export '../ui/widgets/bottomSheets/layouts/selectableListBottomSheet.dart';

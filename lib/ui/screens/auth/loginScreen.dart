@@ -149,14 +149,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       const SizedBox(height: 40),
-                      CustomSvgPicture(
-                        svgImage: _userType.isHandyman
-                            ? AppAssets.handymanLoginLogo
-                            : AppAssets.providerLoginLogo,
-                        width: 100,
-                        height: 108,
-                        boxFit: BoxFit.cover,
-                      ),
+                      const ProvixoBrandLogoImage.auth(),
                       const SizedBox(height: 40),
                       Text(
                         (_userType.isHandyman
