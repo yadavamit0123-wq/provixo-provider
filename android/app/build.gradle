@@ -24,7 +24,7 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace "com.pt.provixoprovider"
-    compileSdk 36
+    compileSdkVersion 36
     ndkVersion "28.2.13676358"
 
     compileOptions {
@@ -42,8 +42,8 @@ android {
 
     defaultConfig {
         applicationId "com.pt.provixoprovider"
-        minSdk 24
-        targetSdk 36
+        minSdkVersion 24
+        targetSdkVersion 36
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
         multiDexEnabled true
@@ -65,13 +65,6 @@ android {
             shrinkResources true
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }
-    }
-
-    lint {
-        // On AGP 9, release lint for stripe_android needs play-services-tapandpay, which Google
-        // only gives to approved push-provisioning partners, so it can never be downloaded here.
-        // See https://github.com/flutter-stripe/flutter_stripe/issues/2252
-        checkReleaseBuilds = false
     }
 }
 
