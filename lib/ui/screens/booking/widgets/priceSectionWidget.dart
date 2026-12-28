@@ -174,6 +174,7 @@ class PriceSectionWidget extends StatelessWidget {
                         ),
                       ),
                     ],
+                    GstDeductionRows(snapshot: bookingsModel.gstSnapshot),
                     const SizedBox(height: 5),
                   ],
                   

@@ -19,6 +19,7 @@ class FetchSystemSettingsSuccess extends FetchSystemSettingsState {
   final ChatSettings chatSettings;
   final List<SocialMediaURL> socialMediaURLs;
   final String? mapProvider;
+  final ProviderGstBillingSettings? gstBillingSettings;
 
   FetchSystemSettingsSuccess({
     required this.availableAmount,
@@ -33,6 +34,7 @@ class FetchSystemSettingsSuccess extends FetchSystemSettingsState {
     required this.loginSettings,
     required this.chatSettings,
     this.mapProvider,
+    this.gstBillingSettings,
   });
 
   FetchSystemSettingsSuccess copyWith({
@@ -47,6 +49,7 @@ class FetchSystemSettingsSuccess extends FetchSystemSettingsState {
     ChatSettings? chatSettings,
     List<SocialMediaURL>? socialMediaURLs,
     String? mapProvider,
+    ProviderGstBillingSettings? gstBillingSettings,
   }) {
     return FetchSystemSettingsSuccess(
       generalSettings: generalSettings ?? this.generalSettings,
@@ -64,6 +67,7 @@ class FetchSystemSettingsSuccess extends FetchSystemSettingsState {
       loginSettings: loginSettings ?? this.loginSettings,
       chatSettings: chatSettings ?? this.chatSettings,
       mapProvider: mapProvider ?? this.mapProvider,
+      gstBillingSettings: gstBillingSettings ?? this.gstBillingSettings,
     );
   }
 }
@@ -122,6 +126,11 @@ class FetchSystemSettingsCubit extends Cubit<FetchSystemSettingsState> {
           chatSettings: ChatSettings.fromJson(result["chat_settings"] ?? {}),
           payableCommission: result['payable_commision'] ?? '',
           mapProvider: result['map_provider']?.toString().toLowerCase(),
+          gstBillingSettings: result['gst_billing_settings'] is Map
+              ? ProviderGstBillingSettings.fromJson(
+                  Map<String, dynamic>.from(result['gst_billing_settings']),
+                )
+              : null,
         ),
       );
     } catch (e) {

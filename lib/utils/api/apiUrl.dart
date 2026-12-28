@@ -40,6 +40,9 @@ class ApiUrl {
   static String getTaxes = '${baseUrl}get_taxes';
   static String getCashCollection = '${baseUrl}get_cash_collection';
   static String getSettlementHistory = '${baseUrl}get_settlement_history';
+  static String getGstProfile = '${baseUrl}get_gst_profile';
+  static String saveGstProfile = '${baseUrl}save_gst_profile';
+  static String getGstInvoices = '${baseUrl}get_gst_invoices';
   static String createRazorpayOrder = "${baseUrl}razorpay_create_order";
   static String getSubscriptionsList = "${baseUrl}get_subscription";
   static String addSubscriptionTransaction = "${baseUrl}add_transaction";

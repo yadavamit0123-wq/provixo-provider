@@ -93,7 +93,10 @@ class SettlementHistoryScreenState extends State<SettlementHistoryScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           CustomText(
-                            (settlementData[index].amount ?? "0")
+                            ProviderGstHelper.earningsAmount(
+                                  snapshot: settlementData[index].gstSnapshot,
+                                  fallback: settlementData[index].amount,
+                                )
                                 .replaceAll(',', '')
                                 .toString()
                                 .priceFormat(context),

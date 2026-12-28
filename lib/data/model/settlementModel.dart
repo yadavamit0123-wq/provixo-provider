@@ -1,3 +1,5 @@
+import 'providerGstModel.dart';
+
 class SettlementModel {
   SettlementModel({
     this.id,
@@ -7,6 +9,7 @@ class SettlementModel {
     this.amount,
     this.status,
     this.translatedStatus,
+    this.gstSnapshot,
   });
 
   factory SettlementModel.fromJson(Map<String, dynamic> json) =>
@@ -18,6 +21,7 @@ class SettlementModel {
         amount: json['amount']?.toString() ?? '',
         status: json['status']?.toString() ?? '',
         translatedStatus: json['translated_status']?.toString() ?? '',
+        gstSnapshot: ProviderGstSnapshot.fromJson(json),
       );
 
   final String? id;
@@ -27,4 +31,5 @@ class SettlementModel {
   final String? amount;
   final String? status;
   final String? translatedStatus;
+  final ProviderGstSnapshot? gstSnapshot;
 }

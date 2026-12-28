@@ -1,3 +1,5 @@
+import 'providerGstModel.dart';
+
 class CashCollectionModel {
   const CashCollectionModel({
     this.id,
@@ -7,6 +9,7 @@ class CashCollectionModel {
     this.translatedStatus,
     this.date,
     this.orderID,
+    this.gstSnapshot,
   });
 
   factory CashCollectionModel.fromJson(Map<String, dynamic> json) {
@@ -24,6 +27,7 @@ class CashCollectionModel {
                 : 'received'),
       orderID: json['order_id']?.toString() ?? '',
       date: json['date']?.toString() ?? '',
+      gstSnapshot: ProviderGstSnapshot.fromJson(json),
     );
   }
 
@@ -34,4 +38,5 @@ class CashCollectionModel {
   final String? translatedStatus;
   final String? date;
   final String? orderID;
+  final ProviderGstSnapshot? gstSnapshot;
 }

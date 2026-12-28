@@ -1,3 +1,5 @@
+import 'providerGstModel.dart';
+
 class BookingPaymentDataModel {
   final String id;
   final String providerId;
@@ -12,6 +14,7 @@ class BookingPaymentDataModel {
   final String amount;
   final String totalAmount;
   final String commissionAmount;
+  final ProviderGstSnapshot? gstSnapshot;
 
   BookingPaymentDataModel({
     required this.id,
@@ -27,6 +30,7 @@ class BookingPaymentDataModel {
     required this.amount,
     required this.totalAmount,
     required this.commissionAmount,
+    this.gstSnapshot,
   });
 
   BookingPaymentDataModel copyWith({
@@ -43,6 +47,7 @@ class BookingPaymentDataModel {
     String? amount,
     String? totalAmount,
     String? commissionAmount,
+    ProviderGstSnapshot? gstSnapshot,
   }) => BookingPaymentDataModel(
     id: id ?? this.id,
     providerId: providerId ?? this.providerId,
@@ -57,6 +62,7 @@ class BookingPaymentDataModel {
     amount: amount ?? this.amount,
     totalAmount: totalAmount ?? this.totalAmount,
     commissionAmount: commissionAmount ?? this.commissionAmount,
+    gstSnapshot: gstSnapshot ?? this.gstSnapshot,
   );
 
   factory BookingPaymentDataModel.fromJson(Map<String, dynamic> json) =>
@@ -74,6 +80,7 @@ class BookingPaymentDataModel {
         amount: json["amount"]?.toString() ?? "0",
         totalAmount: json["total_amount"]?.toString() ?? "0",
         commissionAmount: json["commission_amount"]?.toString() ?? "0",
+        gstSnapshot: ProviderGstSnapshot.fromJson(json),
       );
 
   Map<String, dynamic> toJson() => {

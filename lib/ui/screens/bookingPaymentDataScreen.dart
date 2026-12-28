@@ -255,7 +255,11 @@ class BookingPaymentDataScreenState extends State<BookingPaymentDataScreen> {
                           Expanded(
                             child: getTitleAndDetails(
                               title: 'amount',
-                              subDetails: bookingPaymentData[index].amount
+                              subDetails: ProviderGstHelper.earningsAmount(
+                                    snapshot:
+                                        bookingPaymentData[index].gstSnapshot,
+                                    fallback: bookingPaymentData[index].amount,
+                                  )
                                   .replaceAll(',', '')
                                   .toString()
                                   .priceFormat(context),
@@ -275,10 +279,27 @@ class BookingPaymentDataScreenState extends State<BookingPaymentDataScreen> {
                       const SizedBox(height: 5),
                       getTitleAndDetails(
                         title: 'adminCommissionAmount',
-                        subDetails: bookingPaymentData[index].commissionAmount
-                            .replaceAll(',', '')
-                            .toString()
-                            .priceFormat(context),
+                        subDetails:
+                            ((ProviderGstHelper.isApplied(
+                                          bookingPaymentData[index].gstSnapshot,
+                                        ) &&
+                                        (bookingPaymentData[index]
+                                                    .gstSnapshot
+                                                    ?.gstCommissionAmount ??
+                                                '')
+                                            .trim()
+                                            .isNotEmpty)
+                                    ? bookingPaymentData[index]
+                                          .gstSnapshot!
+                                          .gstCommissionAmount!
+                                    : bookingPaymentData[index]
+                                          .commissionAmount)
+                                .replaceAll(',', '')
+                                .toString()
+                                .priceFormat(context),
+                      ),
+                      GstDeductionRows(
+                        snapshot: bookingPaymentData[index].gstSnapshot,
                       ),
                       const SizedBox(height: 5),
                       getTitleAndDetails(

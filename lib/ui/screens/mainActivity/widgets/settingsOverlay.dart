@@ -39,6 +39,7 @@ class _SettingsOverlayState extends State<SettingsOverlay> {
     (name: 'promoCodeLbl', icon: AppAssets.drPromoCode),
     (name: 'cashCollection', icon: AppAssets.drCashCollection),
     (name: 'settlementHistory', icon: AppAssets.drSettlementHistory),
+    (name: 'gstBilling', icon: AppAssets.commissionSettlement),
     (name: 'withdrawalRequest', icon: AppAssets.drWithdrawalRequest),
     (name: 'bookingPaymentManagement', icon: AppAssets.drBookingPayment),
     (name: 'reviewsTitleLbl', icon: AppAssets.reviews),
@@ -626,6 +627,9 @@ class _SettingsOverlayState extends State<SettingsOverlay> {
     } else if (name == 'settlementHistory') {
       widget.onToggle();
       Navigator.of(context).pushNamed(Routes.settlementHistoryScreen);
+    } else if (name == 'gstBilling') {
+      widget.onToggle();
+      Navigator.of(context).pushNamed(Routes.gstBillingScreen);
     } else if (name == 'withdrawalRequest') {
       widget.onToggle();
       Navigator.of(context).pushNamed(Routes.withdrawalRequests);

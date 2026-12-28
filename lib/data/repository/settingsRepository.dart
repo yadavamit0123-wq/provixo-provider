@@ -5,7 +5,7 @@ class SettingsRepository {
     try {
       final Map<String, dynamic> response = await ApiClient.post(
         url: ApiUrl.getSettings,
-        parameter: {},
+        parameter: {'variable': 'all'},
         useAuthToken: isAnonymous ? false : true,
       );
       return response['data'];

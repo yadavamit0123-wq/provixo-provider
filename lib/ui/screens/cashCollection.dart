@@ -196,8 +196,22 @@ class CashCollectionScreenState extends State<CashCollectionScreen>
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 CustomText(
-                                  (cashCollectionData[index].commissionAmount ??
-                                          "0")
+                                  ((ProviderGstHelper.isApplied(
+                                                cashCollectionData[index]
+                                                    .gstSnapshot,
+                                              ) &&
+                                              (cashCollectionData[index]
+                                                          .gstSnapshot
+                                                          ?.gstCommissionAmount ??
+                                                      '')
+                                                  .trim()
+                                                  .isNotEmpty)
+                                          ? cashCollectionData[index]
+                                                .gstSnapshot!
+                                                .gstCommissionAmount!
+                                          : (cashCollectionData[index]
+                                                    .commissionAmount ??
+                                                "0"))
                                       .replaceAll(',', '')
                                       .toString()
                                       .priceFormat(context),
@@ -272,6 +286,10 @@ class CashCollectionScreenState extends State<CashCollectionScreen>
                                         ],
                                       ),
                               ],
+                            ),
+                            GstDeductionRows(
+                              snapshot: cashCollectionData[index].gstSnapshot,
+                              showPayout: false,
                             ),
                           ],
                         ),

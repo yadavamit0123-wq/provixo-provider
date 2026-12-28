@@ -41,6 +41,7 @@ class Routes {
   static const String providerRegistration = '/providerRegistration';
   static const String successScreen = '/successScreen';
   static const String settlementHistoryScreen = '/settlementHistoryScreen';
+  static const String gstBillingScreen = '/gstBillingScreen';
   static const String subscriptionScreen = '/subscriptionScreen';
   static const String paypalPaymentScreen = "/paypalPaymentScreen";
   static const String subscriptionPaymentConfirmationScreen =
@@ -183,6 +184,9 @@ class Routes {
         return ProviderRegistration.route(routeSettings);
       case settlementHistoryScreen:
         return SettlementHistoryScreen.route(routeSettings);
+
+      case gstBillingScreen:
+        return GstBillingScreen.route(routeSettings);
 
       case successScreen:
         return SuccessScreen.route(routeSettings);

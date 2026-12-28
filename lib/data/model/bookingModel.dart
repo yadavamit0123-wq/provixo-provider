@@ -1,4 +1,5 @@
 import 'booking/assignedHandymanModel.dart';
+import 'providerGstModel.dart';
 
 class BookingsModel {
   BookingsModel({
@@ -59,6 +60,7 @@ class BookingsModel {
     this.assignedHandymen,
     this.assignableHandymen,
     this.fees,
+    this.gstSnapshot,
   });
 
   BookingsModel.fromJson(Map<String, dynamic> json) {
@@ -157,6 +159,7 @@ class BookingsModel {
     } else {
       fees = [];
     }
+    gstSnapshot = ProviderGstSnapshot.fromJson(json);
   }
 
   String? id;
@@ -216,6 +219,7 @@ class BookingsModel {
   List<AssignedHandymanModel>? assignedHandymen;
   List<AssignedHandymanModel>? assignableHandymen;
   List<BookingFee>? fees;
+  ProviderGstSnapshot? gstSnapshot;
 
   double? get totalAdditionalChargeDouble {
     return double.tryParse(
@@ -295,6 +299,9 @@ class BookingsModel {
     }
     if (fees != null) {
       data['fees'] = fees!.map((e) => e.toJson()).toList();
+    }
+    if (gstSnapshot != null) {
+      data.addAll(gstSnapshot!.toJson());
     }
     return data;
   }

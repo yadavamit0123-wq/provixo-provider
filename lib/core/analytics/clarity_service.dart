@@ -132,6 +132,7 @@ class ClarityRouteObserver extends RouteObserver<PageRoute<dynamic>> {
       '/providerRegistration': 'Provider Registration',
       '/successScreen': 'Success',
       '/settlementHistoryScreen': 'Settlement History',
+      '/gstBillingScreen': 'GST Billing',
       '/subscriptionScreen': 'Subscriptions',
       '/paypalPaymentScreen': 'Payment',
       '/subscriptionPaymentConfirmationScreen': 'Payment Confirmation',
