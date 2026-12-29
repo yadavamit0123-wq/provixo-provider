@@ -12,7 +12,7 @@ class LocalAwesomeNotification {
     await requestPermission();
     await NotificationService.init(context);
 
-    notification.initialize('resource://drawable/ic_launcher_foreground', [
+    notification.initialize('resource://drawable/ic_stat_provixo', [
       NotificationChannel(
         channelKey: soundNotificationChannel,
         channelName: 'Basic notifications',
@@ -117,6 +117,7 @@ class LocalAwesomeNotification {
           channelKey: playCustomSound
               ? soundNotificationChannel
               : normalNotificationChannel,
+          largeIcon: 'resource://drawable/provixo_notification_logo',
           notificationLayout: NotificationLayout.BigText,
         ),
       );
@@ -147,7 +148,9 @@ class LocalAwesomeNotification {
               '',
           color: const Color.fromARGB(255, 79, 54, 244),
           wakeUpScreen: true,
-          largeIcon: notificationData.data["image"],
+          largeIcon: (notificationData.data["image"] ?? '').toString().isEmpty
+              ? 'resource://drawable/provixo_notification_logo'
+              : notificationData.data["image"],
           bigPicture: notificationData.data["image"],
           notificationLayout: NotificationLayout.BigPicture,
           channelKey: playCustomSound
@@ -179,7 +182,9 @@ class LocalAwesomeNotification {
               '',
           color: const Color.fromARGB(255, 79, 54, 244),
           wakeUpScreen: true,
-          largeIcon: notificationData.data["image"],
+          largeIcon: (notificationData.data["image"] ?? '').toString().isEmpty
+              ? 'resource://drawable/provixo_notification_logo'
+              : notificationData.data["image"],
           bigPicture: notificationData.data["image"],
           notificationLayout: NotificationLayout.BigPicture,
           channelKey: soundNotificationChannel,
